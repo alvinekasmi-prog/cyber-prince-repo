@@ -1,0 +1,46 @@
+{
+  "name": "cyber-prince",
+  "version": "1.0.0",
+  "description": "Cyber Prince Multi-Services",
+  "main": "electron/main.js",
+  "private": true,
+  "scripts": {
+    "build:web": "node scripts/build-web.js",
+    "start:web": "npx serve public",
+    "cap:sync": "npm run build:web && npx cap sync android",
+    "electron:start": "npm run build:web && electron .",
+    "electron:build": "npm run build:web && electron-builder --win nsis --publish never"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.0",
+    "@capacitor/cli": "^6.1.0",
+    "@capacitor/core": "^6.1.0"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.cyberprince.desktop",
+    "productName": "Cyber Prince",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**",
+      "www/**",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.png",
+      "artifactName": "CyberPrince-Setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
