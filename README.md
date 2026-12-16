@@ -30,3 +30,10 @@ La configuration du projet `cyberprinceapp` est dans `public/firebase-config.js`
 5. Ouvrez le site, onglet admin (triple-clic sur le logo) : e-mail, mot de passe Firebase, puis code local. Les produits et actualités s'envoient dans le cloud.
 Sécurité : un client ne voit que ses commandes, fichiers et documents ; seul l'administrateur voit tout. Le paiement « Payé » ne peut être écrit que par l'administrateur.
 Cette version cloud ne fonctionne pas dans la page publiée sur claude.ai (connexions externes bloquées) : utilisez Netlify, GitHub Pages, l'APK ou l'EXE.
+
+## Liens de l'application (dépôt alvinekasmi-prog/cyber-prince-repo)
+- Site : https://alvinekasmi-prog.github.io/cyber-prince-repo/  (Settings > Pages > Source : **GitHub Actions**)
+- APK Android : https://github.com/alvinekasmi-prog/cyber-prince-repo/releases/download/android-latest/CyberPrince.apk
+- Installateur Windows : https://github.com/alvinekasmi-prog/cyber-prince-repo/releases/download/windows-latest/CyberPrince-Setup.exe
+Ces liens ne fonctionnent qu'après le premier passage réussi des workflows (onglet Actions) et si le dépôt est public.
+Pour changer les liens affichés dans l'application sans toucher au code : modifier `public/links.json` directement sur GitHub (crayon > Commit).

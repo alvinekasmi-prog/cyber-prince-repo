@@ -681,6 +681,7 @@ seedShop();seedShop2();seedShop3();shop();maint();hist();seedNews();news();fb();
 show(location.hash.slice(1));mode(false);hrs();setInterval(hrs,6e4);badge();sync();
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('service-worker.js').catch(()=>{}));</script>
+<script>fetch("links.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;for(const k in j)if(APPS[k])Object.assign(APPS[k],j[k]);app()}).catch(()=>{})</script>
 <script type="module" src="cloud.js"></script>
 </body>
 </html>
