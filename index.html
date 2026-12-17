@@ -125,6 +125,7 @@ button:disabled{opacity:.6;cursor:not-allowed}button:active:not(:disabled){trans
       <label for="oP">Téléphone / WhatsApp</label><input id="oP" type="tel" autocomplete="tel">
       <label for="oF">Fichiers (PDF, Word, images)</label><div class="row" style="margin:.2rem 0"><label class="btn pri pick" for="oF">📎 Choisir des documents<input id="oF" class="vh" type="file" multiple accept="application/pdf,.pdf,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label><label class="btn pick" for="oI">🖼️ Choisir des photos<input id="oI" class="vh" type="file" multiple accept="image/*"></label><label class="btn pick" for="oC">📷 Prendre une photo<input id="oC" class="vh" type="file" accept="image/*" capture="environment"></label></div><div id="oPrev" class="fgrid"></div><small class="mut">Plusieurs fichiers possibles. Si le bouton ne répond pas sur votre téléphone, envoyez-les par <a href="https://wa.me/243833693299" target="_blank" rel="noopener" style="color:var(--gold)">WhatsApp</a>.</small>
       <label for="oD">Précisions</label><textarea id="oD" rows="3"></textarea>
+<label for="oCard">N° de carte fidélité (si vous en avez une)</label><input id="oCard" placeholder="CP-FID-…" autocomplete="off">
       <p class="kpi price" id="oE"></p>
       <button class="pri" id="oGo" style="width:100%">Envoyer la commande</button>
     </div>
@@ -133,7 +134,7 @@ button:disabled{opacity:.6;cursor:not-allowed}button:active:not(:disabled){trans
       <button id="tGo" style="margin-top:.6rem">Voir le statut</button>
       <p id="tR" class="mut"></p>
       <div id="oOK" class="hide"></div>
-<div class="row" style="justify-content:space-between;align-items:center;margin-top:1.2rem"><h3 style="margin:0">Mes fichiers envoyés</h3><button id="fClr">Vider</button></div><div id="fHist" style="margin-top:.6rem"></div>
+<div class="row" style="justify-content:space-between;align-items:center;margin-top:1.2rem"><h3 style="margin:0">Mes fichiers envoyés</h3><button id="fClr">Vider</button></div><div id="fHist" style="margin-top:.6rem"></div><h3 style="margin-top:1.2rem">Ma carte fidélité</h3><div id="fCard"></div>
     </div></div>
 </section></div>
 <div class="view hide" id="v-site"><section><div class="card promo"><span class="tag">Site officiel</span><h2 style="font-size:1.8rem;margin-top:.5rem">Tout Cyber Prince, à portée de clic.</h2><p>Tarifs, catalogue, modèles à imprimer, formation et bon de commande : préparez votre visite depuis votre téléphone, avant même de passer au cyber.</p><div class="row"><a id="siteGo" class="btn pri big" target="_blank" rel="noopener">Découvrir le site maintenant</a><button id="siteCopy">Copier le lien</button><button id="siteShare">Partager</button></div><p class="mut" id="siteUrl" style="word-break:break-all"></p></div>
@@ -224,7 +225,7 @@ button:disabled{opacity:.6;cursor:not-allowed}button:active:not(:disabled){trans
     <button class="pri" id="pinGo" style="margin-top:.8rem;width:100%">Ouvrir</button><button id="pinBack" style="margin-top:.5rem;width:100%">Retour au site</button><p id="pinE" class="bad"></p>
   </div>
   <div id="panel" class="hide">
-    <div class="tabs"><span id="tabs" style="display:contents"></span><button id="quit">Quitter</button></div>
+    <div id="cloudBar" class="mut" style="margin-bottom:.6rem"></div><div class="tabs"><span id="tabs" style="display:contents"></span><button id="quit">Quitter</button></div>
     <div id="view"></div>
   </div>
 </div>
@@ -258,15 +259,15 @@ const STAT=["Reçu","En cours","Prêt","Livré"];
 const $=s=>document.querySelector(s);
 const uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);
 // ---- Stockage local + file de synchronisation (Offline-First)
-let S={sales:[],exp:[],orders:[],products:[],files:[],posts:[],feedback:[],apps:{},docs:[],stock:[
+let S={sales:[],exp:[],orders:[],products:[],files:[],posts:[],feedback:[],apps:{},docs:[],cards:[],stock:[
 {id:uid(),n:"Papier A4 (ramette)",q:12,min:5,sync:"local"},{id:uid(),n:"Encre Epson 103 noire",q:3,min:2,sync:"local"},
 {id:uid(),n:"Encre Epson 103 couleurs",q:4,min:3,sync:"local"},{id:uid(),n:"Fournitures (stylos, enveloppes)",q:30,min:10,sync:"local"},
 {id:uid(),n:"Boissons fraîches",q:24,min:8,sync:"local"},{id:uid(),n:"Crédit unités (USD)",q:100,min:30,sync:"local"}],rate:2800,code:"2026",sim:{}};
 try{const r=localStorage.getItem("cp_v1");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
 const store=()=>{try{localStorage.setItem("cp_v1",JSON.stringify(S))}catch(e){if(!store.w){store.w=1;toast("Stockage de l’appareil plein : videz des données anciennes")}}};
 // Adaptateur cloud : remplacer push() par Firestore (setDoc(doc(db,col,rec.id),rec)).
-let CLOUDON=false,MYUID="";const CLOUD={ready:false,push:async(col,rec)=>false};
-const cols=()=>["sales","exp","orders","stock","products","files","posts","feedback","docs"];
+let CLOUDON=false,MYUID="",CLOUDERR="",ISADM=false;const CLOUD={ready:false,push:async(col,rec)=>false};
+const cols=()=>["sales","exp","orders","stock","products","files","posts","feedback","docs","cards"];
 const pending=()=>cols().reduce((n,c)=>n+S[c].filter(r=>r.sync!=="synced").length,0);
 async function sync(){
   if(!navigator.onLine||!CLOUD.push)return;
@@ -410,7 +411,7 @@ const PAY={cash:{on:true,label:"Espèces",info:"Payez à la caisse du cyber, à 
  orange:{on:true,mobile:true,label:"Orange Money",num:"0808787137",ussd:"",name:"Cyber Prince",info:"Envoyez le montant par Orange Money, puis saisissez la référence du SMS de confirmation."},
  bank:{on:false,label:"Virement bancaire",info:"Bientôt disponible."}};
 const payLabel=o=>(o.pay&&o.pay.status)||"À payer";
-const payAmt=o=>o.est?fc(o.est)+" (≈ "+usd(o.est/S.rate)+")":"À confirmer par le cyber";
+const payAmt=o=>o.est?fc(o.est)+" (≈ "+usd(o.est/S.rate)+")"+(o.disc?" · −"+o.disc.pct+" % fidélité":""):"À confirmer par le cyber"+(o.disc?" (−"+o.disc.pct+" % fidélité)":"");
 const payBadge=o=>"Paiement : "+payLabel(o)+(o.pay&&o.pay.mode?" · "+PAY[o.pay.mode].label:"")+(o.pay&&o.pay.ref?" · réf. "+esc(o.pay.ref):"");
 function payInner(o){const p=o.pay||{status:"À payer"},m=p.mode,mm=m&&PAY[m];
  const dn=[true,p.status==="Payé",["En cours","Prêt","Livré"].includes(o.status),["Prêt","Livré"].includes(o.status)],st=["Commande reçue","Paiement","Traitement","Prêt / livré"];
@@ -496,13 +497,13 @@ document.addEventListener("click",e=>{if(!authed)return;const b=e.target.closest
 document.addEventListener("change",e=>{if(e.target.id==="nF"&&e.target.files[0])resize(e.target.files[0],640).then(u=>nimg=u).catch(()=>toast("Image illisible"))});
 // ---- Téléchargement de l’application (mettre à jour ici ou dans Admin > Business > Liens de l’application)
 // url vide = « Bientôt disponible ». Android : lien Play Store et/ou fichier APK. iPhone : lien App Store. PC : installateur.
-const APPS={android:{label:"Android",note:"Google Play ou fichier APK",cta:"Disponible sur Google Play",ic:"tel",url:"",apk:"",ver:""},ios:{label:"iPhone",note:"App Store",cta:"Télécharger sur l’App Store",ic:"tel",url:"",ver:""},pc:{label:"PC Windows",note:"Installateur pour ordinateur",cta:"Télécharger pour Windows",ic:"pc",url:"",ver:""}};
+const APPS={android:{label:"Android",note:"Google Play ou fichier APK",cta:"Disponible sur Google Play",ic:"tel",url:"",apk:"https://github.com/alvinekasmi-prog/cyber-prince-repo/releases/download/android-latest/CyberPrince.apk",ver:"1.0"},ios:{label:"iPhone",note:"App Store",cta:"Télécharger sur l’App Store",ic:"tel",url:"",ver:""},pc:{label:"PC Windows",note:"Installateur pour ordinateur",cta:"Télécharger pour Windows",ic:"pc",url:"https://github.com/alvinekasmi-prog/cyber-prince-repo/releases/download/windows-latest/CyberPrince-Setup.exe",ver:"1.0"}};
 ICO.pc="<rect x='5' y='8' width='38' height='25' rx='3' fill='#6a35c7'/><rect x='9' y='12' width='30' height='17' fill='#070b22'/><rect x='13' y='40' width='22' height='3' rx='1.5' fill='#f2b632'/>";
 const AP=(k,f)=>(S.apps&&S.apps[k]&&S.apps[k][f])||APPS[k][f]||"";
 const okU=u=>/^https?:\/\//i.test(u)?u:"";
 const plat=()=>{const u=navigator.userAgent;return /android/i.test(u)?"android":/iphone|ipad|ipod/i.test(u)?"ios":"pc"};
 function app(){const me=plat();$("#apG").innerHTML=Object.entries(APPS).map(([k,a])=>{const u=okU(AP(k,"url")),apk=k==="android"?okU(AP(k,"apk")):"",v=AP(k,"ver");
- return `<div class='card ${k===me?"promo":""}'><svg class='ic' viewBox='0 0 48 48' aria-hidden='true'>${ICO[a.ic]}</svg>${k===me?"<span class='tag ok'>Recommandé pour votre appareil</span>":""}<h3>${a.label}</h3><p class='mut'>${a.note}${v?" · version "+esc(v):""}</p>${u?`<a class='btn pri big' target='_blank' rel='noopener' href='${u}'>${a.cta}</a>`:`<button class='big' disabled>Bientôt disponible</button>`}${apk?`<a class='btn' style='margin-top:.5rem' target='_blank' rel='noopener' href='${apk}'>Télécharger l’APK</a>`:""}</div>`}).join("")}
+ return `<div class='card ${k===me?"promo":""}'><svg class='ic' viewBox='0 0 48 48' aria-hidden='true'>${ICO[a.ic]}</svg>${k===me?"<span class='tag ok'>Recommandé pour votre appareil</span>":""}<h3>${a.label}</h3><p class='mut'>${a.note}${v?" · version "+esc(v):""}</p>${u?`<a class='btn pri big' target='_blank' rel='noopener' href='${u}'>${a.cta}</a>`:apk?`<a class='btn pri big' target='_blank' rel='noopener' href='${apk}'>Télécharger l’APK</a>`:`<button class='big' disabled>Bientôt disponible</button>`}${u&&apk?`<a class='btn' style='margin-top:.5rem' target='_blank' rel='noopener' href='${apk}'>Télécharger l’APK</a>`:""}</div>`}).join("")}
 function appForm(){return `<h3 style="margin-top:1rem">Liens de l’application</h3><p class="mut">Lien vide = « Bientôt disponible ».</p>${Object.entries(APPS).map(([k,a])=>`<label>${a.label} : lien (https://…)</label><input data-ap="${k}.url" value="${esc(AP(k,"url"))}" inputmode="url">${k==="android"?`<label>Android : lien APK (facultatif)</label><input data-ap="android.apk" value="${esc(AP("android","apk"))}" inputmode="url">`:""}<label>${a.label} : version</label><input data-ap="${k}.ver" value="${esc(AP(k,"ver"))}">`).join("")}<button id="appSave" style="margin-top:.5rem">Enregistrer les liens</button>`}
 document.addEventListener("click",e=>{if(e.target.id==="appSave"&&authed){S.apps=S.apps||{};let bad=false;document.querySelectorAll("[data-ap]").forEach(i=>{const[k,f]=i.dataset.ap.split("."),v=i.value.trim();if(f!=="ver"&&v&&!okU(v)){bad=true;return}(S.apps[k]=S.apps[k]||{})[f]=v});if(bad){toast("Les liens doivent commencer par https://");return}save();app();toast("Liens enregistrés")}});
 async function cpText(t){try{await navigator.clipboard.writeText(t);toast("Lien copié")}catch(e){const x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();let r=false;try{r=document.execCommand("copy")}catch(y){}x.remove();toast(r?"Lien copié":"Copiez : "+t)}}
@@ -587,10 +588,37 @@ async function invoicePDF(x){await loadLib(JSPDF,()=>window.jspdf);const P=new w
  await saveFile("Facture-"+x.no+".pdf",P.output("blob"))}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-inv]");if(!b||!authed)return;const[k,i]=b.dataset.inv.split(":");let x;
  if(k==="s"){const s=S.sales.find(y=>y.id===i);x={no:s.no,ts:s.ts,name:s.client,phone:"",lines:[{d:s.label||CAT[s.cat],q:1,a:s.amount}],cur:s.cur,total:s.amount,paid:s.paid,mode:s.mode}}
- else{const o=S.orders.find(y=>y.id===i);if(!o.est){toast("Montant à fixer : encaissez via la Caisse, puis exportez la facture de la vente");return}const sv=SVC.find(y=>y.id===o.svc);x={no:o.ticket,ts:o.ts,name:o.name,phone:o.phone,lines:[{d:(sv?sv.n+" · ":"")+(o.notes||""),q:o.q,a:o.est}],cur:"CDF",total:o.est,paid:o.pay&&o.pay.status==="Payé"?o.est:0,mode:(o.pay&&o.pay.mode&&PAY[o.pay.mode].label)||""}}
+ else{const o=S.orders.find(y=>y.id===i);if(!o.est){toast("Montant à fixer : encaissez via la Caisse, puis exportez la facture de la vente");return}const sv=SVC.find(y=>y.id===o.svc);x={no:o.ticket,ts:o.ts,name:o.name,phone:o.phone,lines:[{d:(sv?sv.n+" · ":"")+(o.notes||""),q:o.q,a:o.est0||o.est}].concat(o.disc?[{d:"Réduction fidélité "+o.disc.pct+" % ("+o.disc.why+")",q:1,a:-((o.est0||o.est)-o.est)}]:[]),cur:"CDF",total:o.est,paid:o.pay&&o.pay.status==="Payé"?o.est:0,mode:(o.pay&&o.pay.mode&&PAY[o.pay.mode].label)||""}}
  invoicePDF(x).catch(()=>toast("Facture impossible : connexion nécessaire la première fois"))});
-function afterOrder(o){$("#trkB").innerHTML=`<h3 class='ok'>Commande envoyée ✓</h3><p class='mut'>Ticket <strong class='price'>${o.ticket}</strong>. Gardez-le pour suivre votre commande.</p>${payPanel(o)}<div class='row'><button class='pri' data-home='1'>Retour à l’accueil</button></div>`;$("#trkM").dataset.home="1";$("#trkM").classList.remove("hide")}
+function afterOrder(o){loyApply(o);$("#trkB").innerHTML=`<h3 class='ok'>Commande envoyée ✓</h3><p class='mut'>Ticket <strong class='price'>${o.ticket}</strong>. Gardez-le pour suivre votre commande.</p><p id='syncLine' class='mut'></p>${loyBox(o)}${payPanel(o)}<div class='row'><button class='pri' data-home='1'>Retour à l’accueil</button></div>`;$("#trkM").dataset.home="1";$("#trkM").classList.remove("hide");syncPoll(o)}
 ["#oGo","#fGo","#bGo","#mdGo","#dcGo"].forEach(s=>{const f=$(s).onclick;$(s).onclick=()=>{const n=S.orders.length;f();if(S.orders.length>n)afterOrder(S.orders[0])}});
+// ---- Carte fidélité (−2 % : 1re commande avec document, puis sur présentation de la carte), diagnostic de connexion
+const LOY=2,normP=p=>String(p||"").replace(/\D/g,"").slice(-9);
+const newNo=()=>"CP-FID-"+Math.random().toString(36).slice(2,6).toUpperCase()+Math.random().toString(36).slice(2,6).toUpperCase();
+function loyApply(o){if(o.cardChecked)return;o.cardChecked=1;const ph=normP(o.phone);if(!ph)return;
+ const typed=(($("#oCard")||{}).value||"").trim().toUpperCase();let card=S.cards.find(c=>normP(c.phone)===ph)||(typed&&S.cards.find(c=>c.no===typed)),why="";
+ if(card)why="Carte "+card.no;
+ else if(/^CP-FID-[A-Z0-9]{8}$/.test(typed)){why="Carte "+typed+" (à vérifier)";o.cardNo=typed}
+ else if(o.files&&o.files.length&&!S.orders.some(x=>x!==o&&normP(x.phone)===ph)){why="Première commande";card={id:uid(),no:newNo(),name:o.name,phone:o.phone,pct:LOY,ts:Date.now(),sync:"local"};S.cards.unshift(card);o.newCard=card.id}
+ if(card)o.cardNo=card.no;
+ if(why){if(o.est){o.est0=o.est;o.est=Math.round(o.est*(100-LOY)/100)}o.disc={pct:LOY,why}}
+ o.sync="local";save();loyUI()}
+function cardSVG(c){const n=esc((c.name||"CLIENT").toUpperCase()).slice(0,26),d=new Date(c.ts),m=String(d.getMonth()+1).padStart(2,"0")+"/"+d.getFullYear();
+ return `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 400' width='100%' role='img' aria-label='Carte fidélité Cyber Prince'><defs><linearGradient id='cg' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#0a1030'/><stop offset='.6' stop-color='#1a2a7a'/><stop offset='1' stop-color='#4a2399'/></linearGradient><linearGradient id='gd' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='#f7d36b'/><stop offset='1' stop-color='#c98f14'/></linearGradient></defs><rect width='640' height='400' rx='28' fill='url(#cg)'/><rect x='10' y='10' width='620' height='380' rx='20' fill='none' stroke='url(#gd)' stroke-width='3'/><circle cx='520' cy='80' r='170' fill='#6a35c7' opacity='.18'/><image href='${LOGO}' x='36' y='30' width='150' height='87'/><text x='604' y='62' text-anchor='end' font-family='Arial,sans-serif' font-size='15' letter-spacing='4' fill='#f2b632'>CARTE FIDÉLITÉ</text><text x='604' y='88' text-anchor='end' font-family='Arial,sans-serif' font-size='13' fill='#9aa3d6'>Cyber Prince Multi-Services</text><rect x='40' y='160' width='64' height='48' rx='8' fill='url(#gd)'/><path d='M40 184h64M72 160v48' stroke='#8a5d0a' stroke-width='2'/><text x='40' y='262' font-family='Courier New,monospace' font-size='34' font-weight='bold' letter-spacing='3' fill='#fff'>${esc(c.no)}</text><text x='40' y='312' font-family='Arial,sans-serif' font-size='24' font-weight='bold' fill='#fff'>${n}</text><text x='40' y='342' font-family='Arial,sans-serif' font-size='14' fill='#9aa3d6'>Membre depuis ${m}</text><rect x='420' y='286' width='184' height='62' rx='14' fill='url(#gd)'/><text x='512' y='328' text-anchor='middle' font-family='Arial,sans-serif' font-size='34' font-weight='bold' fill='#1b1300'>−${c.pct||2} %</text><text x='40' y='376' font-family='Arial,sans-serif' font-size='12' fill='#9aa3d6'>Musey, Ngaliema · +243 833 693 299 · Présentez cette carte à chaque commande</text></svg>`}
+async function cardPNG(c){const u=URL.createObjectURL(new Blob([cardSVG(c).replace("width='100%'","width='1280' height='800'")],{type:"image/svg+xml"})),im=new Image();await new Promise((ok,ko)=>{im.onload=ok;im.onerror=ko;im.src=u});const cv=document.createElement("canvas");cv.width=1280;cv.height=800;cv.getContext("2d").drawImage(im,0,0,1280,800);URL.revokeObjectURL(u);await saveFile("Carte-fidelite-"+c.no+".png",await new Promise(r=>cv.toBlob(r,"image/png")))}
+const myCards=()=>S.cards.filter(c=>ISADM||!MYUID||!c.owner||c.owner===MYUID);
+function loyUI(){const el=$("#fCard");if(!el)return;const c=myCards()[0];el.innerHTML=c?`<div style='max-width:420px'>${cardSVG(c)}</div><p class='mut'>Réduction de ${c.pct||2} % sur vos commandes : indiquez ce numéro dans le formulaire ou présentez la carte.</p><button class='pri' data-card='${c.id}'>Télécharger ma carte (image)</button>`:"<p class='mut'>Envoyez un document avec votre première commande : vous recevez une carte fidélité et −2 % sur cette commande.</p>"}
+function loyBox(o){const c=o.newCard&&S.cards.find(x=>x.id===o.newCard);return c?`<div class='pay' style='text-align:center'><b class='ok'>🎁 Votre carte fidélité est créée</b><div style='max-width:360px;margin:.6rem auto'>${cardSVG(c)}</div><p class='mut'>−2 % appliqué sur cette commande, puis sur toutes vos prochaines commandes.</p><button data-card='${c.id}'>Télécharger ma carte</button></div>`:o.disc?`<p class='ok'>−${o.disc.pct} % fidélité appliqué (${esc(o.disc.why)}).</p>`:""}
+function vLoyA(){return `<h2>Cartes fidélité (${S.cards.length})</h2><div class='card'><h3>Vérifier une carte</h3><label for='lyQ'>N° de carte ou téléphone</label><input id='lyQ'><label for='lyA'>Montant avant réduction (facultatif)</label><input id='lyA' type='number' step='any' inputmode='decimal'><button class='pri' id='lyGo' style='margin-top:.6rem'>Vérifier</button><div id='lyR' style='margin-top:.6rem'></div></div><div class='grid' style='margin-top:1rem'>${S.cards.map(c=>{const n=S.orders.filter(o=>normP(o.phone)===normP(c.phone)).length;return `<div class='card'><b>${esc(c.no)}</b><p>${esc(c.name||"-")} · ${esc(c.phone||"")}</p><p class='mut'>Depuis ${day(c.ts)} · ${n} commande(s) · −${c.pct||2} %</p><button data-card='${c.id}'>Carte (image)</button></div>`}).join("")||"<p class='mut'>Aucune carte émise.</p>"}</div>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-card]");if(b){const c=S.cards.find(x=>x.id===b.dataset.card);if(c)cardPNG(c).catch(()=>toast("Carte impossible à exporter"));return}
+ if(e.target.id==="lyGo"&&authed){const q=$("#lyQ").value.trim().toUpperCase(),a=+$("#lyA").value||0,c=S.cards.find(x=>x.no===q||(normP(q)&&normP(x.phone)===normP(q)));$("#lyR").innerHTML=c?`<p class='ok'>Carte valide : ${esc(c.name||"-")} · −${c.pct||2} %</p>${a?`<p>Montant ${fc(a)} → à payer <strong class='price'>${fc(Math.round(a*(100-(c.pct||2))/100))}</strong></p>`:""}`:"<p class='bad'>Carte inconnue</p>"}
+ const z=e.target.closest("[data-nodisc]");if(z&&authed){const o=S.orders.find(x=>x.id===z.dataset.nodisc);if(o&&o.disc){if(o.est0)o.est=o.est0;delete o.disc;delete o.est0;o.sync="local";save();draw()}}});
+const HINTS={"auth/operation-not-allowed":"Activez le mode « Anonyme » dans Firebase > Authentication > Méthode de connexion.","auth/admin-restricted-operation":"Activez le mode « Anonyme » dans Firebase > Authentication.","permission-denied":"Publiez les règles Firestore et Storage, et vérifiez l’e-mail admin dans les règles.","storage/unauthorized":"Publiez les règles Storage et vérifiez l’e-mail admin.","auth/unauthorized-domain":"Ajoutez ce site dans Authentication > Paramètres > Domaines autorisés.","unavailable":"Pas de connexion : l’envoi reprendra automatiquement.","auth/network-request-failed":"Pas de connexion : l’envoi reprendra automatiquement."};
+const hint=c=>HINTS[c]||c;
+function cbar(){const e=$("#cloudBar");if(!e)return;e.innerHTML=!CLOUDON?"<span class='tag bad'>Mode local</span> Vous ne voyez que les données de cet appareil : les commandes envoyées depuis le téléphone d’un client n’arrivent pas ici.":"<span class='tag ok'>Cloud</span> Toutes les commandes, tous les fichiers et documents des clients arrivent ici, depuis n’importe quel appareil."+(CLOUDERR?" <span class='bad'>⚠ "+esc(hint(CLOUDERR))+"</span>":"")}
+function diagHTML(){return `<h3>État de la connexion</h3><p>Mode : <b>${CLOUDON?"Cloud (partage entre appareils)":"Local (cet appareil seulement)"}</b></p>${CLOUDON?`<p>Compte : <b>${ISADM?"Administrateur":"Client (anonyme)"}</b><br><small class='mut'>${esc(MYUID||"non connecté")}</small></p>`:""}<p>En attente d’envoi : <b>${pending()}</b></p>${CLOUDERR?`<p class='bad'>Problème : ${esc(hint(CLOUDERR))}<br><small>${esc(CLOUDERR)}</small></p>`:"<p class='ok'>Aucun problème détecté.</p>"}<div class='row'><button data-home='1'>Fermer</button></div>`}
+$("#net").style.cursor="pointer";$("#net").onclick=()=>{$("#trkB").innerHTML=diagHTML();$("#trkM").classList.remove("hide")};
+function syncPoll(o){let n=0;const t=setInterval(()=>{const l=$("#syncLine");if(!l||++n>45){clearInterval(t);return}l.innerHTML=!CLOUDON?"Enregistré sur cet appareil seulement : envoyez aussi vos fichiers par WhatsApp.":o.sync==="synced"?"<span class='ok'>✓ Reçu par le cyber.</span>":CLOUDERR?"<span class='bad'>⚠ "+esc(hint(CLOUDERR))+"</span>":"⏳ Envoi au cyber…";if(o.sync==="synced")clearInterval(t)},1000)}
 // Horaires : lun.–sam., 8h–20h (à personnaliser)
 const HOURS={d:[1,2,3,4,5,6],o:8,c:20};
 function hrs(){const n=new Date(),o=HOURS.d.includes(n.getDay())&&n.getHours()>=HOURS.o&&n.getHours()<HOURS.c,t=$("#open");
@@ -603,10 +631,10 @@ function seed(){const n=Date.now(),D=864e5,m=(i,cat,label,client,amount,cur,paid
  S.orders=[{id:uid(),ticket:"CP-DEMO-0001",svc:"imp",q:40,a3:false,rv:true,name:"Client exemple",phone:"+243 000 000 000",notes:"Exemple à effacer",files:["cours.pdf"],est:36000,cat:"imp",status:"En cours",ts:n-D/2,sync:"local"}];S.seeded=1}
 let authed=false,tab="caisse",fill=null,last=null,per="day";
 $("#pinGo").onclick=()=>{if($("#pin").value===S.code){authed=true;$("#gate").classList.add("hide");$("#panel").classList.remove("hide");draw()}else $("#pinE").textContent="Code incorrect"};
-const TABS={caisse:"Caisse",orders:"Commandes",stock:"Stocks",boutique:"Boutique",docs:"Documents IA",actus:"Actualités",avis:"Avis",biz:"Business"};
+const TABS={caisse:"Caisse",orders:"Commandes",stock:"Stocks",boutique:"Boutique",docs:"Documents IA",fid:"Fidélité",actus:"Actualités",avis:"Avis",biz:"Business"};
 function draw(){$("#tabs").innerHTML=Object.entries(TABS).map(([k,v])=>`<button data-t="${k}" class="${k===tab?"on":""}">${v}</button>`).join("");
- $("#view").innerHTML=({caisse:vCaisse,orders:vOrders,stock:vStock,boutique:vShopA,docs:vDocsA,actus:vPostsA,avis:vFbA,biz:vBiz})[tab]();
- if(tab==="biz")sim();if(tab==="caisse")cPrev()}
+ $("#view").innerHTML=({caisse:vCaisse,orders:vOrders,stock:vStock,boutique:vShopA,docs:vDocsA,fid:vLoyA,actus:vPostsA,avis:vFbA,biz:vBiz})[tab]();
+ if(tab==="biz")sim();if(tab==="caisse")cPrev();cbar()}
 $("#tabs").onclick=e=>{const t=e.target.closest("[data-t]");if(t){tab=t.dataset.t;draw()}};
 // ---- Caisse
 function vCaisse(){const f=fill||{};fill=null;
@@ -626,7 +654,7 @@ function cPrev(){const a=+$("#cA").value||0,p=$("#cP").value===""?a:+$("#cP").va
 function rcpt(s){const L=[ "CYBER PRINCE MULTI-SERVICES","Av. de l’école, Musey (arrêt Moyo)","Ngaliema, Kinshasa · +243 833 693 299","------------------------------",`Reçu ${s.no}  ${day(s.ts)}`,`Client : ${s.client||"-"}`,`${CAT[s.cat]} : ${s.label||"-"}`,`Total : ${money(s.amount,s.cur)}`,`Versé (${s.mode}) : ${money(s.paid,s.cur)}`,s.amount>s.paid?`RESTE À PAYER : ${money(s.amount-s.paid,s.cur)}`:"SOLDÉ","------------------------------","Merci pour votre confiance."];return L.join("\n")}
 function showR(s){last=s;$("#rc").className="rcpt";$("#rc").textContent=rcpt(s);$("#rcShare").classList.remove("hide");}
 // ---- Commandes
-function vOrders(){return `<h2>Commandes et maintenance</h2><div class="grid">${S.orders.map(o=>{const s=SVC.find(x=>x.id===o.svc)||{n:o.svc==="doc"?"Document IA":"Article boutique"};return `<div class="card"><div class="svc"><strong>${o.ticket}</strong><span class="tag">${o.status}</span></div><p>${s.n} ×${o.q}${o.a3?" · A3":""}${o.rv?" · R/V":""}<br>${esc(o.name)} · ${esc(o.phone)}</p><p class="mut">${esc(o.notes||"")}</p><div class="row">${S.files.filter(f=>f.ticket===o.ticket).map(f=>`<button data-fd="${f.id}">⬇ ${esc(f.name)}</button>`).join("")}</div><p class="mut"></p><p class="price">${o.est?fc(o.est):"Devis à fixer"}</p><div class="row">${STAT.map(t=>`<button data-st="${o.id}|${t}" class="${t===o.status?"on":""}">${t}</button>`).join("")}</div><p class="mut">${payBadge(o)}</p><div class="row"><button data-pv="${o.id}">Valider le paiement</button><button data-inv="o:${o.id}">Facture PDF</button></div><button data-enc="${o.id}" class="pri" style="margin-top:.5rem;width:100%">Encaisser</button></div>`}).join("")||"<p class=mut>Aucune commande reçue pour l’instant.</p>"}</div>`}
+function vOrders(){return `<h2>Commandes et maintenance</h2><div class="grid">${S.orders.map(o=>{const s=SVC.find(x=>x.id===o.svc)||{n:o.svc==="doc"?"Document IA":"Article boutique"};return `<div class="card"><div class="svc"><strong>${o.ticket}</strong><span class="tag">${o.status}</span></div><p>${s.n} ×${o.q}${o.a3?" · A3":""}${o.rv?" · R/V":""}<br>${esc(o.name)} · ${esc(o.phone)}</p><p class="mut">${esc(o.notes||"")}</p><div class="row">${S.files.filter(f=>f.ticket===o.ticket).map(f=>`<button data-fd="${f.id}">⬇ ${esc(f.name)}</button>`).join("")}</div><p class="mut"></p><p class="price">${o.est?fc(o.est):"Devis à fixer"}</p><div class="row">${STAT.map(t=>`<button data-st="${o.id}|${t}" class="${t===o.status?"on":""}">${t}</button>`).join("")}</div><p class="mut">${payBadge(o)}</p><div class="row"><button data-pv="${o.id}">Valider le paiement</button><button data-inv="o:${o.id}">Facture PDF</button>${o.disc?`<button data-nodisc="${o.id}">Annuler −${o.disc.pct} %</button>`:""}</div><button data-enc="${o.id}" class="pri" style="margin-top:.5rem;width:100%">Encaisser</button></div>`}).join("")||"<p class=mut>Aucune commande reçue pour l’instant.</p>"}</div>`}
 // ---- Stocks
 function vStock(){return `<h2>Stocks et consommables</h2><div class="tbl card"><table><tr><th>Article</th><th>Quantité</th><th>Seuil</th><th></th></tr>${S.stock.map(i=>`<tr><td>${i.n} ${i.q<=i.min?'<span class="tag bad">Niveau bas</span>':""}</td><td>${i.q}</td><td>${i.min}</td><td><button data-sq="${i.id}|-1">−</button> <button data-sq="${i.id}|1">+</button></td></tr>`).join("")}</table></div>`}
 // ---- Business
@@ -677,7 +705,7 @@ document.addEventListener("click",e=>{
 });
 $("#pin").addEventListener("keydown",e=>{if(e.key==="Enter")$("#pinGo").click()});
 purgeMock();
-seedShop();seedShop2();seedShop3();shop();maint();hist();seedNews();news();fb();app();docs();
+seedShop();seedShop2();seedShop3();shop();maint();hist();seedNews();news();fb();app();docs();loyUI();cbar();
 show(location.hash.slice(1));mode(false);hrs();setInterval(hrs,6e4);badge();sync();
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('service-worker.js').catch(()=>{}));</script>

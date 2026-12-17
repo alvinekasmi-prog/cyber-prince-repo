@@ -38,6 +38,11 @@ service cloud.firestore {
                     && request.resource.data.status in ['Demande','Généré']);
       allow delete: if isAdmin();
     }
+    match /cards/{id} {
+      allow read: if isAdmin() || mine();
+      allow create: if signedIn() && request.resource.data.owner == request.auth.uid;
+      allow update, delete: if isAdmin();
+    }
     match /feedback/{id} {
       allow read: if isAdmin() || mine() || resource.data.pub == true;
       allow create: if signedIn() && request.resource.data.owner == request.auth.uid
