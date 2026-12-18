@@ -14,7 +14,7 @@ CLOUD.push=async(col,rec)=>{try{const u=auth.currentUser;if(!u)return false;
  if(!isAdm&&!OWN.includes(col))return true;
  if(!isAdm&&!rec.cloud&&Date.now()-(rec.ts||0)<3000){setTimeout(()=>window.sync(),3300);return false}
  if(!isAdm&&OWN.includes(col)&&!rec.owner)rec.owner=u.uid;
- if(col==="files"&&!rec.path&&!isAdm){const b=await fget(rec.id);if(b){const p="files/"+u.uid+"/"+rec.id;await uploadBytes(ref(st,p),b,{contentType:b.type||"application/octet-stream"});rec.path=p}}
+ if(col==="files"&&!rec.path&&!isAdm){const b=await fget(rec.id);if(!b){rec.tries=(rec.tries||0)+1;if(rec.tries<6){setTimeout(()=>window.sync(),2500);return false}}else{const p="files/"+u.uid+"/"+rec.id;await uploadBytes(ref(st,p),b,{contentType:b.type||"application/octet-stream"});rec.path=p}}
  const d=doc(db,col,rec.id);
  if(isAdm)await setDoc(d,clean(rec),{merge:true});
  else if(!rec.cloud){await setDoc(d,clean(rec));rec.cloud=true}
