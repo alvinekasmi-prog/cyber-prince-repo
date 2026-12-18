@@ -37,3 +37,6 @@ Cette version cloud ne fonctionne pas dans la page publiée sur claude.ai (conne
 - Installateur Windows : https://github.com/alvinekasmi-prog/cyber-prince-repo/releases/download/windows-latest/CyberPrince-Setup.exe
 Ces liens ne fonctionnent qu'après le premier passage réussi des workflows (onglet Actions) et si le dépôt est public.
 Pour changer les liens affichés dans l'application sans toucher au code : modifier `public/links.json` directement sur GitHub (crayon > Commit).
+
+## Si une compilation échoue
+Les workflows créent eux-mêmes le dossier `www`, la configuration Capacitor et `electron/main.js`. Il suffit que le dépôt contienne `package.json`, le dossier `public` (ou `index.html` à la racine) et `.github/workflows`.

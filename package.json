@@ -2,12 +2,11 @@
   "name": "cyber-prince",
   "version": "1.0.0",
   "description": "Cyber Prince Multi-Services",
+  "author": "Cyber Prince",
   "main": "electron/main.js",
   "private": true,
   "scripts": {
-    "build:web": "node scripts/build-web.js",
-    "start:web": "npx serve public",
-    "cap:sync": "npm run build:web && npx cap sync android",
+    "build:web": "node -e \"const fs=require('fs');fs.rmSync('www',{recursive:true,force:true});fs.mkdirSync('www');if(fs.existsSync('public')){fs.cpSync('public','www',{recursive:true})}else{for(const f of ['index.html','manifest.json','service-worker.js','cloud.js','firebase-config.js','links.json','icons'])if(fs.existsSync(f))fs.cpSync(f,'www/'+f,{recursive:true})}\"",
     "electron:start": "npm run build:web && electron .",
     "electron:build": "npm run build:web && electron-builder --win nsis --publish never"
   },
@@ -35,7 +34,6 @@
       "target": [
         "nsis"
       ],
-      "icon": "build/icon.png",
       "artifactName": "CyberPrince-Setup.${ext}"
     },
     "nsis": {
