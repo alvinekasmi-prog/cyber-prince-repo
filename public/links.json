@@ -1,0 +1,15 @@
+{
+  "android": {
+    "url": "",
+    "apk": "https://github.com/alvinekasmi-prog/cyber-prince-repo/releases/download/android-latest/CyberPrince.apk",
+    "ver": "1.0"
+  },
+  "ios": {
+    "url": "",
+    "ver": ""
+  },
+  "pc": {
+    "url": "https://github.com/alvinekasmi-prog/cyber-prince-repo/releases/download/windows-latest/CyberPrince-Setup.exe",
+    "ver": "1.0"
+  }
+}
