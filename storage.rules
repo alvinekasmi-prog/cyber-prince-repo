@@ -1,8 +1,7 @@
 rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
-    // REMPLACEZ par l'e-mail du compte administrateur
-    function isAdmin() { return request.auth != null && request.auth.token.email == 'alvinekasmi@gmail.com'; }
+    function isAdmin() { return request.auth != null && request.auth.token.email in ['alvinekasmi@gmail.com']; }
     match /files/{uid}/{fid} {
       allow read: if isAdmin() || (request.auth != null && request.auth.uid == uid);
       allow create: if request.auth != null && request.auth.uid == uid && request.resource.size < 15 * 1024 * 1024;

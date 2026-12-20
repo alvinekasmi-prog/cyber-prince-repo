@@ -1,17 +1,19 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // REMPLACEZ par l'e-mail du compte administrateur créé dans Firebase Authentication
-    function isAdmin() { return request.auth != null && request.auth.token.email == 'alvinekasmi@gmail.com'; }
+    // Comptes autorisés (administrateur + caissiers) : ajoutez les e-mails entre crochets
+    function isAdmin() { return request.auth != null && request.auth.token.email in ['alvinekasmi@gmail.com']; }
     function signedIn() { return request.auth != null; }
     function mine() { return signedIn() && resource.data.owner == request.auth.uid; }
     function payOk(p) { return p.status in ['À payer','À régler au comptoir','En vérification']; }
 
     match /products/{id} { allow read: if true; allow write: if isAdmin(); }
     match /posts/{id}    { allow read: if true; allow write: if isAdmin(); }
+    match /settings/{id} { allow read: if true; allow write: if isAdmin(); }
     match /sales/{id}    { allow read, write: if isAdmin(); }
     match /exp/{id}      { allow read, write: if isAdmin(); }
     match /stock/{id}    { allow read, write: if isAdmin(); }
+    match /pays/{id}     { allow read, write: if isAdmin(); }
 
     match /orders/{id} {
       allow read: if isAdmin() || mine();
@@ -31,8 +33,7 @@ service cloud.firestore {
     }
     match /docs/{id} {
       allow read: if isAdmin() || mine();
-      allow create: if signedIn() && request.resource.data.owner == request.auth.uid
-                    && request.resource.data.status == 'Demande';
+      allow create: if signedIn() && request.resource.data.owner == request.auth.uid && request.resource.data.status == 'Demande';
       allow update: if isAdmin() || (mine()
                     && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['text','status'])
                     && request.resource.data.status in ['Demande','Généré']);
@@ -49,5 +50,9 @@ service cloud.firestore {
                     && request.resource.data.status == 'Nouveau' && request.resource.data.pub == false;
       allow update, delete: if isAdmin();
     }
+    // Paiements : écrits uniquement par le serveur (Admin SDK), jamais par le navigateur
+    match /transactions/{id} { allow read: if isAdmin() || mine(); allow write: if false; }
+    match /webhook_logs/{id} { allow read: if isAdmin(); allow write: if false; }
+    match /fcm_tokens/{id} { allow read, write: if signedIn() && request.auth.uid == id; allow read: if isAdmin(); }
   }
 }
