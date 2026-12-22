@@ -9,17 +9,17 @@
 <meta name="theme-color" content="#070b22">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Figtree:wght@400;600&display=swap">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
 :root{--bg:#070b22;--panel:#0f1638;--panel2:#161f4a;--line:#27316b;--gold:#f2b632;--vio:#6a35c7;--txt:#eef0ff;--mut:#9aa3d6;--ok:#38d39f;--bad:#ff6b7a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
 html{scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 Figtree,system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0 0 .5rem;line-height:1.15}
 h1{font-size:clamp(2rem,7vw,3.6rem);font-weight:800}h2{font-size:1.4rem}h3{font-size:1.05rem}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(7,11,34,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:.6rem;padding:.5rem .9rem;flex-wrap:wrap}
 .logo{height:42px;display:flex;align-items:center;cursor:pointer}.logo img{height:100%;width:auto;display:block}.hl{width:min(240px,70%);height:auto;display:block;margin:0 0 .8rem}
-.brand{font:800 1rem Sora}.brand small{display:block;font:400 .7rem Figtree;color:var(--mut)}
+.brand{font:800 1rem system-ui,sans-serif}.brand small{display:block;font:400 .7rem system-ui,sans-serif;color:var(--mut)}
 nav{margin-left:auto;display:flex;gap:.4rem}
 button,.btn,select,input,textarea{font:inherit;color:var(--txt)}
 button,.btn{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:.65rem 1rem;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:.4rem}
@@ -46,7 +46,7 @@ th,td{padding:.5rem;border-bottom:1px solid var(--line);text-align:left;white-sp
 .tag{font-size:.75rem;border-radius:99px;padding:.1rem .6rem;border:1px solid var(--line)}
 .ok{color:var(--ok)}.bad{color:var(--bad)}.mut{color:var(--mut)}
 .bar{height:10px;border-radius:6px;background:linear-gradient(90deg,var(--vio),var(--gold));min-width:2px}
-.kpi{font:800 1.5rem Sora}
+.kpi{font:800 1.5rem system-ui,sans-serif}
 .rcpt{background:#fff;color:#111;font-family:ui-monospace,monospace;font-size:.85rem;padding:1rem;border-radius:8px;max-width:340px;white-space:pre-wrap}
 .hide{display:none!important}
 .toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--gold);color:#1b1300;padding:.7rem 1.1rem;border-radius:12px;font-weight:600;z-index:9}
@@ -57,12 +57,12 @@ main{padding-bottom:5.5rem}
 #cn i{font-style:normal;font-size:1.25rem;line-height:1.2}
 @media(min-width:800px){main{padding-bottom:1rem}#cn{top:env(safe-area-inset-top,0px);bottom:auto;left:auto;right:.9rem;height:54px;background:none;border:0;padding:0;align-items:center}#cn button{flex:none;flex-direction:row;font-size:.95rem;gap:.4rem;padding:.4rem .8rem;min-height:40px}#cn i{display:none}}
 .toast{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
-.why{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.why b{color:var(--gold);font-family:Sora}
+.why{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.why b{color:var(--gold);font-family:system-ui,sans-serif}
 footer{text-align:center;color:var(--mut);font-size:.8rem;padding:1rem 0 2rem}footer a{color:var(--mut);opacity:.35;text-decoration:none;padding:.6rem}
 details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.7rem 1rem;margin:.5rem 0}summary{cursor:pointer;font-weight:600}
 .hero{display:grid;gap:1.2rem;align-items:center}@media(min-width:800px){.hero{grid-template-columns:1.1fr 1fr}}.art svg{width:100%;max-width:420px;height:auto;display:block;margin:0 auto}.ic{width:48px;height:48px;display:block;margin-bottom:.4rem}
 .ph{aspect-ratio:4/3;border:1px dashed var(--line);border-radius:14px;display:grid;place-items:center;overflow:hidden;background:var(--panel);color:var(--mut);text-align:center;padding:.5rem;font-size:.85rem}.ph img{width:100%;height:100%;object-fit:cover}
-.pole{flex-direction:column;align-items:flex-start;text-align:left;gap:.2rem;height:auto;width:100%}.pole b{font-family:Sora}
+.pole{flex-direction:column;align-items:flex-start;text-align:left;gap:.2rem;height:auto;width:100%}.pole b{font-family:system-ui,sans-serif}
 .promo{border-color:var(--gold);background:linear-gradient(135deg,#1a2a7a,#3b1d78);padding:1.4rem}.big{font-size:1.1rem;padding:.9rem 1.4rem}
 .posters{display:flex;gap:.8rem;overflow-x:auto;padding-bottom:.4rem}.posters img{height:300px;width:auto;border-radius:12px;cursor:pointer;border:1px solid var(--line)}.fp{width:100%;max-width:240px;border-radius:14px;margin-top:.8rem;border:1px solid var(--line);cursor:pointer}
 @media(max-width:420px){#cn button{font-size:.62rem}}
@@ -80,6 +80,36 @@ button:disabled{opacity:.6;cursor:not-allowed}button:active:not(:disabled){trans
 .vh{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.pick{position:relative;cursor:pointer}
 @media print{body *{visibility:hidden}.rcpt,.rcpt *{visibility:visible}.rcpt{position:absolute;left:0;top:0}}
 @media(prefers-reduced-motion:no-preference){.hero h1{animation:in .6s ease-out}@keyframes in{from{opacity:0;transform:translateY(10px)}}}
+.hero{grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:clamp(1.5rem,5vw,4rem);padding:clamp(2rem,7vw,5rem) 0}
+.hero h1{font-size:clamp(2.5rem,6vw,4.6rem);letter-spacing:-.055em;line-height:1.04}
+.hero .hl,.hero .art{display:none}
+.hero .ht{max-width:620px}
+.hero .ht>p:not(.eyebrow){font-size:1.08rem;line-height:1.7;max-width:54ch}
+.eyebrow{display:flex;align-items:center;gap:.55rem;color:var(--gold);font-size:.76rem;font-weight:700;letter-spacing:.11em}
+.hero-actions{margin:1.35rem 0}
+.hero-actions .btn,.hero-actions button{min-height:50px}
+.hero-meta{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-top:1.2rem}
+.hero-panel{position:relative;overflow:hidden;padding:clamp(1.2rem,3vw,2rem);border:1px solid #34417d;border-radius:24px;background:radial-gradient(ellipse at 90% 0,rgba(106,53,199,.35),transparent 55%),linear-gradient(145deg,#111a42,#0c1230 72%);box-shadow:0 28px 70px rgba(0,0,0,.28)}
+.hero-panel:before{content:"";position:absolute;inset:auto -12% -42% 25%;height:220px;border-radius:50%;background:rgba(242,182,50,.08);filter:blur(8px);pointer-events:none}
+.hero-panel-head,.hero-panel-foot{display:flex;align-items:center;justify-content:space-between;gap:.7rem;position:relative}
+.hero-panel-head .eyebrow{font-size:.68rem}
+.hero-live{display:inline-flex;align-items:center;gap:.4rem;color:var(--mut);font-size:.78rem}
+.hero-live:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(56,211,159,.13)}
+.hero-panel h2{margin:1.4rem 0 .35rem;font-size:1.55rem}
+.hero-panel>p{margin:.25rem 0 1.2rem;color:var(--mut)}
+.hero-services{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;position:relative}
+.hero-service{min-height:96px;justify-content:flex-start;align-items:flex-start;flex-direction:column;gap:.55rem;padding:.85rem;background:rgba(7,11,34,.5);border-color:rgba(154,163,214,.18);text-align:left}
+.hero-service:hover{border-color:var(--gold);background:rgba(22,31,74,.9)}
+.hero-service span:last-child{font-size:.9rem;font-weight:600}
+.hero-service .icon{color:var(--gold);width:1.35rem;height:1.35rem}
+.hero-panel-foot{margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(154,163,214,.2);color:var(--mut);font-size:.82rem}
+.hero-panel-foot .btn{min-height:40px;padding:.45rem .8rem}
+.icon{display:inline-block;width:1.15rem;height:1.15rem;flex:none;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#cn i{display:flex;align-items:center;justify-content:center}
+.pmi{display:flex;align-items:center;justify-content:center}
+.operator-mark{width:3.2rem;height:2rem;display:block;flex:none}
+@media(max-width:799px){.hero{grid-template-columns:1fr;padding:1.5rem 0}.hero-panel{max-width:620px;width:100%;margin:auto}.hero h1{font-size:clamp(2.4rem,11vw,3.8rem)}}
+@media(min-width:800px){#cn{max-width:calc(100vw - 340px);overflow-x:auto;scrollbar-width:none}#cn::-webkit-scrollbar{display:none}#cn button{font-size:.72rem;gap:.2rem;padding:.2rem .25rem;min-height:36px}#cn .icon{width:1rem;height:1rem}}
 </style>
 </head>
 <body>
@@ -91,14 +121,24 @@ button:disabled{opacity:.6;cursor:not-allowed}button:active:not(:disabled){trans
 </header>
 <main>
 <div id="client"><div id="ban" class="ban hide"><span><b>Important :</b> <span id="banT"></span></span><button data-v="actus">Lire</button></div>
-<div class="view" id="v-home"><div class="hero"><div class="ht"><img data-logo class="hl" alt="Logo Cyber Prince">
-    <h1>Cyber Prince,<br><span class="crown">votre cyber à Musey.</span></h1>
-    <p>Internet, impression, saisie, design, maintenance, unités et boissons. Avenue de l’école, quartier Musey (repère : arrêt Moyo), Ngaliema, Kinshasa.</p>
-    <div class="row">
-      <button class="pri" data-go="commander">Commander / Envoyer un fichier</button><button data-go="tarifs">Voir les tarifs</button><button data-go="ticket">Suivre mon ticket</button><button data-go="formation">Réserver la formation</button><button data-go="site">Site web</button>
-      <a class="btn" href="https://wa.me/243833693299" target="_blank" rel="noopener">WhatsApp direct</a>
+<div class="view" id="v-home"><div class="hero"><div class="ht">
+    <p class="eyebrow">CYBER PRINCE · NGALIEMA</p>
+    <h1>Le numérique,<br><span class="crown">en toute simplicité.</span></h1>
+    <p>Impression, bureautique, création, maintenance et formation : des solutions utiles, au même endroit. Retrouvez-nous à Musey ou passez votre commande à distance.</p>
+    <div class="row hero-actions">
+      <button class="pri" data-go="commander">Démarrer une commande</button><button data-go="tarifs">Découvrir nos services</button>
     </div>
-    <p><span id="open" class="tag"></span></p></div>
+    <div class="hero-meta"><span id="open" class="tag"></span><span class="tag">Musey · arrêt Moyo · Ngaliema</span></div></div>
+    <div class="hero-panel"><div class="hero-panel-head"><span class="eyebrow">UN ESPACE, PLUSIEURS SOLUTIONS</span><span class="hero-live">À votre service</span></div>
+      <h2>Comment pouvons-nous vous aider ?</h2><p>Choisissez un service pour commencer.</p>
+      <div class="hero-services">
+        <button class="hero-service" data-go="commander"><i data-icon="file"></i><span>Impression &amp; bureautique</span></button>
+        <button class="hero-service" data-go="site"><i data-icon="globe"></i><span>Création web &amp; design</span></button>
+        <button class="hero-service" data-go="maint"><i data-icon="wrench"></i><span>Maintenance informatique</span></button>
+        <button class="hero-service" data-go="formation"><i data-icon="graduation"></i><span>Formation numérique</span></button>
+      </div>
+      <div class="hero-panel-foot"><span>Un ticket pour suivre votre demande.</span><button class="btn" data-go="ticket">Suivre un ticket</button></div>
+    </div>
 <div class="art"><svg viewBox='0 0 400 300' role='img' aria-label='Poste informatique, imprimante et téléphone Cyber Prince'><defs><linearGradient id='g1' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#6a35c7'/><stop offset='1' stop-color='#1a2a7a'/></linearGradient></defs><circle cx='200' cy='150' r='130' fill='url(#g1)' opacity='.55'/><circle cx='200' cy='150' r='130' fill='none' stroke='#27316b'/><rect x='95' y='70' width='190' height='125' rx='10' fill='#0f1638' stroke='#f2b632' stroke-width='3'/><rect x='107' y='82' width='166' height='101' rx='4' fill='#070b22'/><path d='M168 140L172 112L186 126L200 106L214 126L228 112L232 140Z' fill='#f2b632'/><rect x='150' y='148' width='100' height='6' rx='3' fill='#27316b'/><rect x='150' y='148' width='70' height='6' rx='3' fill='#6a35c7'/><text x='200' y='172' text-anchor='middle' font-size='11' font-family='Sora,sans-serif' fill='#9aa3d6'>CYBER PRINCE</text><rect x='185' y='195' width='30' height='22' fill='#27316b'/><rect x='160' y='215' width='80' height='8' rx='4' fill='#27316b'/><rect x='292' y='192' width='66' height='26' rx='2' fill='#eef0ff'/><rect x='275' y='215' width='100' height='40' rx='8' fill='#161f4a' stroke='#6a35c7' stroke-width='2'/><circle cx='362' cy='228' r='3' fill='#38d39f'/><rect x='297' y='248' width='56' height='36' rx='2' fill='#fff'/><path d='M305 258h40M305 266h30M305 274h36' stroke='#9aa3d6' stroke-width='3' stroke-linecap='round'/><rect x='30' y='150' width='56' height='104' rx='10' fill='#0f1638' stroke='#38d39f' stroke-width='2.5'/><rect x='38' y='168' width='34' height='12' rx='6' fill='#38d39f'/><rect x='44' y='188' width='34' height='12' rx='6' fill='#6a35c7'/><rect x='38' y='208' width='26' height='12' rx='6' fill='#27316b'/><circle cx='70' cy='90' r='5' fill='#f2b632'/><circle cx='335' cy='120' r='4' fill='#6a35c7'/><circle cx='320' cy='160' r='3' fill='#f2b632'/><path d='M300 60a30 30 0 0 1 40 0M310 72a16 16 0 0 1 20 0' stroke='#9aa3d6' fill='none' stroke-width='3' stroke-linecap='round'/><circle cx='320' cy='84' r='3' fill='#9aa3d6'/></svg></div>
   </div>
   <section><h2>Nos pôles de service</h2><div class="grid" id="poles"></div></section>
@@ -123,7 +163,7 @@ button:disabled{opacity:.6;cursor:not-allowed}button:active:not(:disabled){trans
       <label><input type="checkbox" id="oRV" style="width:auto;min-height:0"> Recto-verso (×1,8)</label></div>
       <label for="oN">Votre nom</label><input id="oN" autocomplete="name">
       <label for="oP">Téléphone / WhatsApp</label><input id="oP" type="tel" autocomplete="tel">
-      <label for="oF">Fichiers (PDF, Word, images)</label><div class="row" style="margin:.2rem 0"><label class="btn pri pick" for="oF">📎 Choisir des documents<input id="oF" class="vh" type="file" multiple accept="application/pdf,.pdf,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label><label class="btn pick" for="oI">🖼️ Choisir des photos<input id="oI" class="vh" type="file" multiple accept="image/*"></label><label class="btn pick" for="oC">📷 Prendre une photo<input id="oC" class="vh" type="file" accept="image/*" capture="environment"></label></div><div id="oPrev" class="fgrid"></div><small class="mut">Plusieurs fichiers possibles. Si le bouton ne répond pas sur votre téléphone, envoyez-les par <a href="https://wa.me/243833693299" target="_blank" rel="noopener" style="color:var(--gold)">WhatsApp</a>.</small>
+      <label for="oF">Fichiers (PDF, Word, images)</label><div class="row" style="margin:.2rem 0"><label class="btn pri pick" for="oF"><i data-icon="attach"></i>Choisir des documents<input id="oF" class="vh" type="file" multiple accept="application/pdf,.pdf,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label><label class="btn pick" for="oI"><i data-icon="image"></i>Choisir des photos<input id="oI" class="vh" type="file" multiple accept="image/*"></label><label class="btn pick" for="oC"><i data-icon="camera"></i>Prendre une photo<input id="oC" class="vh" type="file" accept="image/*" capture="environment"></label></div><div id="oPrev" class="fgrid"></div><small class="mut">Plusieurs fichiers possibles. Si le bouton ne répond pas sur votre téléphone, envoyez-les par <a href="https://wa.me/243833693299" target="_blank" rel="noopener" style="color:var(--gold)">WhatsApp</a>.</small>
       <label for="oD">Précisions</label><textarea id="oD" rows="3"></textarea>
 <label for="oCard">N° de carte fidélité (si vous en avez une)</label><input id="oCard" placeholder="CP-FID-…" autocomplete="off">
       <p class="kpi price" id="oE"></p>
@@ -230,13 +270,38 @@ button:disabled{opacity:.6;cursor:not-allowed}button:active:not(:disabled){trans
   </div>
 </div>
 </main>
-<nav id="cn" aria-label="Navigation"><button data-v="home"><i>🏠</i>Accueil</button><button data-v="site"><i>🌐</i>Site web</button><button data-v="tarifs"><i>🏷️</i>Services</button><button data-v="commander"><i>🧾</i>Commander</button><button data-v="formation"><i>🎓</i>Formation</button><button data-v="boutique"><i>🛍️</i>Boutique</button><button data-v="maint"><i>🔧</i>Maintenance</button><button data-v="actus"><i>📰</i>Actualités</button><button data-v="app"><i>📲</i>Application</button><button data-v="docs"><i>📝</i>Document IA</button><button data-v="apropos"><i>📍</i>À propos</button></nav>
+<nav id="cn" aria-label="Navigation"><button data-v="home"><i data-icon="home"></i>Accueil</button><button data-v="site"><i data-icon="globe"></i>Site web</button><button data-v="tarifs"><i data-icon="tag"></i>Services</button><button data-v="commander"><i data-icon="file"></i>Commander</button><button data-v="formation"><i data-icon="graduation"></i>Formation</button><button data-v="boutique"><i data-icon="bag"></i>Boutique</button><button data-v="maint"><i data-icon="wrench"></i>Maintenance</button><button data-v="actus"><i data-icon="news"></i>Actualités</button><button data-v="app"><i data-icon="phone"></i>Application</button><button data-v="docs"><i data-icon="document"></i>Document IA</button><button data-v="apropos"><i data-icon="pin"></i>À propos</button></nav>
 <div id="lb" class="lb hide"><img id="lbI" alt="Aperçu"><button id="lbX">Fermer</button></div>
 <div id="trkM" class="lb hide"><div class="card trkc" id="trkB"></div><button id="trkX">Fermer</button></div>
 <div id="toast" class="toast hide"></div>
 
 <script>
 "use strict";
+const ICON_PATHS={
+ home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>',
+ tag:'<path d="M20 13 13 20 3 10V4h6z"/><circle cx="7.5" cy="7.5" r="1"/>',
+ file:'<path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10z"/><path d="M13 3v7h7M8 14h8M8 17h8"/>',
+ graduation:'<path d="m2 10 10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5M22 10v6"/>',
+ bag:'<path d="M5 8h14l1 13H4z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+ wrench:'<path d="M14 6a5 5 0 0 0-6 6l-5 5a2 2 0 0 0 3 3l5-5a5 5 0 0 0 6-6l-3 3-3-3z"/>',
+ news:'<path d="M4 5h16v15H4zM8 9h8M8 13h8M8 17h4"/><path d="M2 8v11a2 2 0 0 0 2 2"/>',
+ phone:'<rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10 18.5h4"/>',
+ document:'<path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10z"/><path d="M13 3v7h7M8 14h8M8 17h5"/>',
+ pin:'<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+ attach:'<path d="m8 12.5 6.7-6.7a3 3 0 0 1 4.2 4.2l-8.5 8.5a5 5 0 0 1-7.1-7.1l8.5-8.5"/>',
+ image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/>',
+ camera:'<path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10H2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="3"/>',
+ lock:'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>',
+ gift:'<rect x="3" y="9" width="18" height="12" rx="1"/><path d="M2 6h20v4H2zM12 6v15M12 6H8a2 2 0 1 1 2-2c0 1 2 2 2 2Zm0 0h4a2 2 0 1 0-2-2c0 1-2 2-2 2Z"/>',
+ bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>',
+ cash:'<rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 9h.01M18 15h.01"/>',
+ bank:'<path d="m3 9 9-6 9 6M4 10h16M5 10v9M9 10v9M15 10v9M19 10v9M3 20h18"/>',
+ download:'<path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/>'
+};
+const svgIcon=name=>`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICON_PATHS[name]||""}</svg>`;
+document.querySelectorAll("[data-icon]").forEach(node=>{node.innerHTML=svgIcon(node.dataset.icon)});
+const operatorLogo=name=>name==="orange"?'<svg class="operator-mark" viewBox="0 0 128 40" role="img" aria-label="Orange Money"><rect width="128" height="40" rx="8" fill="#ff7900"/><text x="64" y="19" text-anchor="middle" fill="#fff" font-size="15" font-weight="700" font-family="Arial,sans-serif">orange</text><text x="64" y="32" text-anchor="middle" fill="#fff" font-size="8" letter-spacing="2" font-family="Arial,sans-serif">MONEY</text></svg>':'<svg class="operator-mark" viewBox="0 0 128 40" role="img" aria-label="M-Pesa"><rect width="128" height="40" rx="8" fill="#287c45"/><path d="M17 29V11h4l7 9 7-9h4v18h-5V18l-6 8-6-8v11z" fill="#fff"/><text x="81" y="26" text-anchor="middle" fill="#fff" font-size="16" font-weight="700" font-family="Arial,sans-serif">M-PESA</text></svg>';
 const CAT={cyber:"Cyber / Internet",imp:"Impression / copie",saisie:"Saisie / design",unit:"Unités mobiles",four:"Fournitures",boi:"Boissons",maint:"Maintenance",boutique:"Boutique"};
 const GRP={"Numérique et bureau":["cyber","imp","saisie"],"Unités, boissons, fournitures":["unit","four","boi","boutique"],"Maintenance":["maint"]};
 // Tarifs en FC (modifiables ici). devis = prix confirmé par le cyber.
@@ -408,7 +473,7 @@ document.addEventListener("click",e=>{if(!authed)return;const b=e.target.closest
 // Tant qu’aucune API M-Pesa / Orange n’est branchée, le paiement est validé à la main par l’admin (référence SMS).
 const PAY={cash:{on:true,label:"Espèces",info:"Payez à la caisse du cyber, à Musey (arrêt Moyo), en CDF ou en USD, en donnant votre ticket."},
  mpesa:{on:true,mobile:true,label:"M-Pesa",num:"0833693299",ussd:"",name:"Cyber Prince",info:"Envoyez le montant par M-Pesa, puis saisissez la référence du SMS de confirmation."},
- orange:{on:true,mobile:true,label:"Orange Money",num:"0808787137",ussd:"",name:"Cyber Prince",info:"Envoyez le montant par Orange Money, puis saisissez la référence du SMS de confirmation."},
+ orange:{on:true,mobile:true,label:"Orange Money",num:"0808787187",ussd:"",name:"Cyber Prince",info:"Envoyez le montant par Orange Money, puis saisissez la référence du SMS de confirmation."},
  bank:{on:false,label:"Virement bancaire",info:"Bientôt disponible."}};
 const payLabel=o=>(o.pay&&o.pay.status)||"À payer";
 const payAmt=o=>o.est?fc(o.est)+" (≈ "+usd(o.est/S.rate)+")"+(o.disc?" · −"+o.disc.pct+" % fidélité":""):"À confirmer par le cyber"+(o.disc?" (−"+o.disc.pct+" % fidélité)":"");
@@ -416,8 +481,8 @@ const payBadge=o=>"Paiement : "+payLabel(o)+(o.pay&&o.pay.mode?" · "+PAY[o.pay.
 function payInner(o){const p=o.pay||{status:"À payer"},m=p.mode,mm=m&&PAY[m];
  const dn=[true,p.status==="Payé",["En cours","Prêt","Livré"].includes(o.status),["Prêt","Livré"].includes(o.status)],st=["Commande reçue","Paiement","Traitement","Prêt / livré"];
  return `<div class='pay-h'><b>Paiement</b><span class='tag'>${esc(payLabel(o))}</span></div><p class='mut' style='margin:.3rem 0'>Ticket ${o.ticket} · Montant : <strong class='price'>${payAmt(o)}</strong></p>
-<div class='pm'>${Object.entries(PAY).map(([k,v])=>`<button class='pmb ${m===k?"on":""}' data-pm='${k}' ${v.on?"":"disabled"}><b>${v.label}</b><small>${v.on?"":"Bientôt disponible"}</small></button>`).join("")}</div>
-${mm?`<div class='pi'><p style='margin-top:0'>${mm.info}</p>${mm.mobile?`<p>Envoyer à : <strong class='price'>${mm.num||"numéro communiqué sur WhatsApp"}</strong> (${mm.name})<br>Montant : <strong>${payAmt(o)}</strong><br>Motif : ${o.ticket}</p><div class='row' style='margin:0 0 .6rem'><button data-copy='${mm.num||""}'>Copier le numéro</button>${mm.ussd?`<a class='btn' href='tel:${encodeURIComponent(mm.ussd)}'>Ouvrir le composeur</a>`:""}</div><label>Référence de la transaction</label><input class='pref' value='${esc(p.ref||"")}' placeholder='Code reçu par SMS'>`:""}<button class='pri' data-payd='1' style='width:100%;margin-top:.6rem'>${mm.mobile?"J’ai payé : envoyer la référence":"Confirmer ce mode de paiement"}</button></div>`:""}
+<div class='pm'>${Object.entries(PAY).map(([k,v])=>`<button class='pmb ${m===k?"on":""}' data-pm='${k}' ${v.on?"":"disabled"}>${k==="orange"?operatorLogo("orange"):k==="mpesa"?operatorLogo("mpesa"):svgIcon("cash")}<b>${v.label}</b><small>${v.on?"":"Bientôt disponible"}</small></button>`).join("")}</div>
+${mm?`<div class='pi'><p style='margin-top:0'>${mm.info}</p>${mm.mobile?`<p>Envoyer à : <strong class='price'>${mm.num==="0808787187"?"+243 808 787 187 (local : 080 878 7187)":mm.num||"numéro communiqué sur WhatsApp"}</strong> (${mm.name})<br>Montant : <strong>${payAmt(o)}</strong><br>Motif : ${o.ticket}</p><div class='row' style='margin:0 0 .6rem'><button data-copy='${mm.num||""}'>Copier le numéro local</button>${mm.ussd?`<a class='btn' href='tel:${encodeURIComponent(mm.ussd)}'>Ouvrir le composeur</a>`:""}</div><label>Référence de la transaction</label><input class='pref' value='${esc(p.ref||"")}' placeholder='Code reçu par SMS'>`:""}<button class='pri' data-payd='1' style='width:100%;margin-top:.6rem'>${mm.mobile?"J’ai payé : envoyer la référence":"Confirmer ce mode de paiement"}</button></div>`:""}
 <ol class='steps'>${st.map((t,i)=>`<li class='${dn[i]?"ok":"mut"}'>${t}</li>`).join("")}</ol><button class='pri' data-trk='${o.id}' style='width:100%;margin-top:.6rem'>Suivre ma commande</button>`}
 const payPanel=o=>`<div class='pay' data-o='${o.id}'>${payInner(o)}</div>`;
 document.addEventListener("click",e=>{const box=e.target.closest(".pay");if(!box)return;const o=S.orders.find(x=>x.id===box.dataset.o);if(!o)return;
@@ -553,7 +618,7 @@ $("#dcGo").onclick=()=>{const nom=$("#dcN").value.trim(),tel=$("#dcP").value.tri
  S.orders.unshift(o);S.docs.unshift({id:uid(),orderId:o.id,ticket:o.ticket,kind:k,brief:br,name:nom,phone:tel,text:"",status:"Demande",ts:Date.now(),sync:"local"});save();
  $("#dcOK").innerHTML=`<h3 class='ok'>Demande envoyée</h3><p>Ticket : <strong class='price'>${o.ticket}</strong></p>${payPanel(o)}`;docs();$("#tK").value=o.ticket};
 function docs(){$("#dcL").innerHTML=S.docs.length?S.docs.slice(0,10).map(d=>{const o=S.orders.find(x=>x.id===d.orderId),pd=isPaid(d);
- return `<div class='fc'><div><b>${DOCS[d.kind].n}</b> · <small class='mut'>${d.ticket} · ${day(d.ts)}</small><br><small class='${pd?"ok":"mut"}'>${d.status} · ${o?payLabel(o):"-"}</small>${d.text?`<div class='dpv ${pd?"":"lock"}'>${dhtml(d.text,pd?999:6)}</div>`:""}<div class='row'>${o?`<button data-payo='${o.id}'>Paiement</button><button data-trk='${o.id}'>Suivi</button>`:""}${!d.text&&SAMPLE?`<button class='pri' data-dg='${d.id}'>Générer l’aperçu IA</button>`:""}${d.text?`<button data-de='${d.id}|docx'>${pd?"":"🔒 "}Word</button><button data-de='${d.id}|pdf'>${pd?"":"🔒 "}PDF</button>`:""}</div></div></div>`}).join(""):"<p class='mut'>Aucun document demandé.</p>"}
+ return `<div class='fc'><div><b>${DOCS[d.kind].n}</b> · <small class='mut'>${d.ticket} · ${day(d.ts)}</small><br><small class='${pd?"ok":"mut"}'>${d.status} · ${o?payLabel(o):"-"}</small>${d.text?`<div class='dpv ${pd?"":"lock"}'>${dhtml(d.text,pd?999:6)}</div>`:""}<div class='row'>${o?`<button data-payo='${o.id}'>Paiement</button><button data-trk='${o.id}'>Suivi</button>`:""}${!d.text&&SAMPLE?`<button class='pri' data-dg='${d.id}'>Générer l’aperçu IA</button>`:""}${d.text?`<button data-de='${d.id}|docx'>${pd?"":svgIcon("lock")+" "}Word</button><button data-de='${d.id}|pdf'>${pd?"":svgIcon("lock")+" "}PDF</button>`:""}</div></div></div>`}).join(""):"<p class='mut'>Aucun document demandé.</p>"}
 function vDocsA(){return `<h2>Documents IA (${S.docs.length})</h2><div class='grid'>${S.docs.map(x=>{const o=S.orders.find(y=>y.id===x.orderId);return `<div class='card'><div class='svc'><b>${DOCS[x.kind].n}</b><span class='tag'>${x.status}</span></div><p class='mut'>${esc(x.name)} · ${esc(x.phone)} · ${x.ticket}<br>${o?payBadge(o):""}</p><p style='white-space:pre-line'>${esc(x.brief)}</p><textarea id='dt_${x.id}' rows='8' placeholder='Le document apparaît ici (# titre, ## section, - puce)'>${esc(x.text||"")}</textarea><div class='row'>${SAMPLE?`<button class='pri' data-dg='${x.id}'>Générer avec l’IA</button>`:""}<button data-dsv='${x.id}'>Enregistrer</button><button data-de='${x.id}|docx'>Word</button><button data-de='${x.id}|pdf'>PDF</button><button data-dlv='${x.id}'>Marquer livré</button>${x.phone?`<a class='btn' target='_blank' rel='noopener' href='https://wa.me/${x.phone.replace(/\D/g,"").replace(/^0/,"243")}'>WhatsApp</a>`:""}<button data-ddl='${x.id}'>Suppr.</button></div></div>`}).join("")||"<p class='mut'>Aucune demande.</p>"}</div>`}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
  if(d.payo){const o=S.orders.find(x=>x.id===d.payo);if(o){$("#trkB").innerHTML=payPanel(o);$("#trkM").classList.remove("hide")}return}
@@ -608,17 +673,17 @@ function cardSVG(c){const n=esc((c.name||"CLIENT").toUpperCase()).slice(0,26),d=
 async function cardPNG(c){const u=URL.createObjectURL(new Blob([cardSVG(c).replace("width='100%'","width='1280' height='800'")],{type:"image/svg+xml"})),im=new Image();await new Promise((ok,ko)=>{im.onload=ok;im.onerror=ko;im.src=u});const cv=document.createElement("canvas");cv.width=1280;cv.height=800;cv.getContext("2d").drawImage(im,0,0,1280,800);URL.revokeObjectURL(u);await saveFile("Carte-fidelite-"+c.no+".png",await new Promise(r=>cv.toBlob(r,"image/png")))}
 const myCards=()=>S.cards.filter(c=>ISADM||!MYUID||!c.owner||c.owner===MYUID);
 function loyUI(){const el=$("#fCard");if(!el)return;const c=myCards()[0];el.innerHTML=c?`<div style='max-width:420px'>${cardSVG(c)}</div><p class='mut'>Réduction de ${c.pct||2} % sur vos commandes : indiquez ce numéro dans le formulaire ou présentez la carte.</p><button class='pri' data-card='${c.id}'>Télécharger ma carte (image)</button>`:"<p class='mut'>Envoyez un document avec votre première commande : vous recevez une carte fidélité et −2 % sur cette commande.</p>"}
-function loyBox(o){const c=o.newCard&&S.cards.find(x=>x.id===o.newCard);return c?`<div class='pay' style='text-align:center'><b class='ok'>🎁 Votre carte fidélité est créée</b><div style='max-width:360px;margin:.6rem auto'>${cardSVG(c)}</div><p class='mut'>−2 % appliqué sur cette commande, puis sur toutes vos prochaines commandes.</p><button data-card='${c.id}'>Télécharger ma carte</button></div>`:o.disc?`<p class='ok'>−${o.disc.pct} % fidélité appliqué (${esc(o.disc.why)}).</p>`:""}
+function loyBox(o){const c=o.newCard&&S.cards.find(x=>x.id===o.newCard);return c?`<div class='pay' style='text-align:center'><b class='ok'>${svgIcon("gift")} Votre carte fidélité est créée</b><div style='max-width:360px;margin:.6rem auto'>${cardSVG(c)}</div><p class='mut'>−2 % appliqué sur cette commande, puis sur toutes vos prochaines commandes.</p><button data-card='${c.id}'>Télécharger ma carte</button></div>`:o.disc?`<p class='ok'>−${o.disc.pct} % fidélité appliqué (${esc(o.disc.why)}).</p>`:""}
 function vLoyA(){return `<h2>Cartes fidélité (${S.cards.length})</h2><div class='card'><h3>Vérifier une carte</h3><label for='lyQ'>N° de carte ou téléphone</label><input id='lyQ'><label for='lyA'>Montant avant réduction (facultatif)</label><input id='lyA' type='number' step='any' inputmode='decimal'><button class='pri' id='lyGo' style='margin-top:.6rem'>Vérifier</button><div id='lyR' style='margin-top:.6rem'></div></div><div class='grid' style='margin-top:1rem'>${S.cards.map(c=>{const n=S.orders.filter(o=>normP(o.phone)===normP(c.phone)).length;return `<div class='card'><b>${esc(c.no)}</b><p>${esc(c.name||"-")} · ${esc(c.phone||"")}</p><p class='mut'>Depuis ${day(c.ts)} · ${n} commande(s) · −${c.pct||2} %</p><button data-card='${c.id}'>Carte (image)</button></div>`}).join("")||"<p class='mut'>Aucune carte émise.</p>"}</div>`}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-card]");if(b){const c=S.cards.find(x=>x.id===b.dataset.card);if(c)cardPNG(c).catch(()=>toast("Carte impossible à exporter"));return}
  if(e.target.id==="lyGo"&&authed){const q=$("#lyQ").value.trim().toUpperCase(),a=+$("#lyA").value||0,c=S.cards.find(x=>x.no===q||(normP(q)&&normP(x.phone)===normP(q)));$("#lyR").innerHTML=c?`<p class='ok'>Carte valide : ${esc(c.name||"-")} · −${c.pct||2} %</p>${a?`<p>Montant ${fc(a)} → à payer <strong class='price'>${fc(Math.round(a*(100-(c.pct||2))/100))}</strong></p>`:""}`:"<p class='bad'>Carte inconnue</p>"}
  const z=e.target.closest("[data-nodisc]");if(z&&authed){const o=S.orders.find(x=>x.id===z.dataset.nodisc);if(o&&o.disc){if(o.est0)o.est=o.est0;delete o.disc;delete o.est0;o.sync="local";save();draw()}}});
 const HINTS={"auth/operation-not-allowed":"Activez le mode « Anonyme » dans Firebase > Authentication > Méthode de connexion.","auth/admin-restricted-operation":"Activez le mode « Anonyme » dans Firebase > Authentication.","permission-denied":"Publiez les règles Firestore et Storage, et vérifiez l’e-mail admin dans les règles.","storage/unauthorized":"Publiez les règles Storage et vérifiez l’e-mail admin.","auth/unauthorized-domain":"Ajoutez ce site dans Authentication > Paramètres > Domaines autorisés.","unavailable":"Pas de connexion : l’envoi reprendra automatiquement.","auth/network-request-failed":"Pas de connexion : l’envoi reprendra automatiquement."};
 const hint=c=>HINTS[c]||c;
-function cbar(){const e=$("#cloudBar");if(!e)return;e.innerHTML=!CLOUDON?"<span class='tag bad'>Mode local</span> Vous ne voyez que les données de cet appareil : les commandes envoyées depuis le téléphone d’un client n’arrivent pas ici.":"<span class='tag ok'>Cloud</span> Toutes les commandes, tous les fichiers et documents des clients arrivent ici, depuis n’importe quel appareil."+(CLOUDERR?" <span class='bad'>⚠ "+esc(hint(CLOUDERR))+"</span>":"")}
+function cbar(){const e=$("#cloudBar");if(!e)return;e.innerHTML=!CLOUDON?"<span class='tag bad'>Mode local</span> Vous ne voyez que les données de cet appareil : les commandes envoyées depuis le téléphone d’un client n’arrivent pas ici.":"<span class='tag ok'>Cloud</span> Toutes les commandes, tous les fichiers et documents des clients arrivent ici, depuis n’importe quel appareil."+(CLOUDERR?" <span class='bad'>Problème : "+esc(hint(CLOUDERR))+"</span>":"")}
 function diagHTML(){return `<h3>État de la connexion</h3><p>Mode : <b>${CLOUDON?"Cloud (partage entre appareils)":"Local (cet appareil seulement)"}</b></p>${CLOUDON?`<p>Compte : <b>${ISADM?"Administrateur":"Client (anonyme)"}</b><br><small class='mut'>${esc(MYUID||"non connecté")}</small></p>`:""}<p>En attente d’envoi : <b>${pending()}</b></p>${CLOUDERR?`<p class='bad'>Problème : ${esc(hint(CLOUDERR))}<br><small>${esc(CLOUDERR)}</small></p>`:"<p class='ok'>Aucun problème détecté.</p>"}<div class='row'><button data-home='1'>Fermer</button></div>`}
 $("#net").style.cursor="pointer";$("#net").onclick=()=>{$("#trkB").innerHTML=diagHTML();$("#trkM").classList.remove("hide")};
-function syncPoll(o){let n=0;const t=setInterval(()=>{const l=$("#syncLine");if(!l||++n>45){clearInterval(t);return}l.innerHTML=!CLOUDON?"Enregistré sur cet appareil seulement : envoyez aussi vos fichiers par WhatsApp.":o.sync==="synced"?"<span class='ok'>✓ Reçu par le cyber.</span>":CLOUDERR?"<span class='bad'>⚠ "+esc(hint(CLOUDERR))+"</span>":"⏳ Envoi au cyber…";if(o.sync==="synced")clearInterval(t)},1000)}
+function syncPoll(o){let n=0;const t=setInterval(()=>{const l=$("#syncLine");if(!l||++n>45){clearInterval(t);return}l.innerHTML=!CLOUDON?"Enregistré sur cet appareil seulement : envoyez aussi vos fichiers par WhatsApp.":o.sync==="synced"?"<span class='ok'>✓ Reçu par le cyber.</span>":CLOUDERR?"<span class='bad'>Problème : "+esc(hint(CLOUDERR))+"</span>":"Envoi au cyber en cours…";if(o.sync==="synced")clearInterval(t)},1000)}
 // Horaires : lun.–sam., 8h–20h (à personnaliser)
 const HOURS={d:[1,2,3,4,5,6],o:8,c:20};
 function hrs(){const n=new Date(),o=HOURS.d.includes(n.getDay())&&n.getHours()>=HOURS.o&&n.getHours()<HOURS.c,t=$("#open");
@@ -654,7 +719,7 @@ function cPrev(){const a=+$("#cA").value||0,p=$("#cP").value===""?a:+$("#cP").va
 function rcpt(s){const L=[ "CYBER PRINCE MULTI-SERVICES","Av. de l’école, Musey (arrêt Moyo)","Ngaliema, Kinshasa · +243 833 693 299","------------------------------",`Reçu ${s.no}  ${day(s.ts)}`,`Client : ${s.client||"-"}`,`${CAT[s.cat]} : ${s.label||"-"}`,`Total : ${money(s.amount,s.cur)}`,`Versé (${s.mode}) : ${money(s.paid,s.cur)}`,s.amount>s.paid?`RESTE À PAYER : ${money(s.amount-s.paid,s.cur)}`:"SOLDÉ","------------------------------","Merci pour votre confiance."];return L.join("\n")}
 function showR(s){last=s;$("#rc").className="rcpt";$("#rc").textContent=rcpt(s);$("#rcShare").classList.remove("hide");}
 // ---- Commandes
-function vOrders(){return `<h2>Commandes et maintenance</h2><div class="grid">${S.orders.map(o=>{const s=SVC.find(x=>x.id===o.svc)||{n:o.svc==="doc"?"Document IA":"Article boutique"};return `<div class="card"><div class="svc"><strong>${o.ticket}</strong><span class="tag">${o.status}</span></div><p>${s.n} ×${o.q}${o.a3?" · A3":""}${o.rv?" · R/V":""}<br>${esc(o.name)} · ${esc(o.phone)}</p><p class="mut">${esc(o.notes||"")}</p><div class="fgrid">${S.files.filter(f=>f.ticket===o.ticket).map(f=>`<div class="fc">${f.th?`<img src="${f.th}" alt="">`:`<div class="fi">${FK[f.kind]||"Fichier"}</div>`}<span class="fn">${esc(f.name)}</span><small class="mut">${fsz(f.size||0)}</small>${f.path||!CLOUDON?`<button class="pri" data-fd="${f.id}" style="position:static;width:auto;border-radius:10px;padding:.3rem .5rem;min-height:36px">⬇ Télécharger</button>`:`<small class="bad">Non transmis</small>`}</div>`).join("")}</div>${(o.files&&o.files.length&&!S.files.some(f=>f.ticket===o.ticket))?`<p class="bad">Fichiers annoncés : ${o.files.map(esc).join(", ")} — pas encore reçus (connexion du client ou stockage cloud).</p>`:""}<p class="mut"></p><p class="price">${o.est?fc(o.est):"Devis à fixer"}</p><div class="row">${STAT.map(t=>`<button data-st="${o.id}|${t}" class="${t===o.status?"on":""}">${t}</button>`).join("")}</div><p class="mut">${payBadge(o)}</p><div class="row"><button data-pv="${o.id}">Valider le paiement</button><button data-inv="o:${o.id}">Facture PDF</button>${o.disc?`<button data-nodisc="${o.id}">Annuler −${o.disc.pct} %</button>`:""}</div><button data-enc="${o.id}" class="pri" style="margin-top:.5rem;width:100%">Encaisser</button></div>`}).join("")||"<p class=mut>Aucune commande reçue pour l’instant.</p>"}</div>`}
+function vOrders(){return `<h2>Commandes et maintenance</h2><div class="grid">${S.orders.map(o=>{const s=SVC.find(x=>x.id===o.svc)||{n:o.svc==="doc"?"Document IA":"Article boutique"};return `<div class="card"><div class="svc"><strong>${o.ticket}</strong><span class="tag">${o.status}</span></div><p>${s.n} ×${o.q}${o.a3?" · A3":""}${o.rv?" · R/V":""}<br>${esc(o.name)} · ${esc(o.phone)}</p><p class="mut">${esc(o.notes||"")}</p><div class="fgrid">${S.files.filter(f=>f.ticket===o.ticket).map(f=>`<div class="fc">${f.th?`<img src="${f.th}" alt="">`:`<div class="fi">${FK[f.kind]||"Fichier"}</div>`}<span class="fn">${esc(f.name)}</span><small class="mut">${fsz(f.size||0)}</small>${f.path||!CLOUDON?`<button class="pri" data-fd="${f.id}" style="position:static;width:auto;border-radius:10px;padding:.3rem .5rem;min-height:36px">${svgIcon("download")} Télécharger</button>`:`<small class="bad">Non transmis</small>`}</div>`).join("")}</div>${(o.files&&o.files.length&&!S.files.some(f=>f.ticket===o.ticket))?`<p class="bad">Fichiers annoncés : ${o.files.map(esc).join(", ")} — pas encore reçus (connexion du client ou stockage cloud).</p>`:""}<p class="mut"></p><p class="price">${o.est?fc(o.est):"Devis à fixer"}</p><div class="row">${STAT.map(t=>`<button data-st="${o.id}|${t}" class="${t===o.status?"on":""}">${t}</button>`).join("")}</div><p class="mut">${payBadge(o)}</p><div class="row"><button data-pv="${o.id}">Valider le paiement</button><button data-inv="o:${o.id}">Facture PDF</button>${o.disc?`<button data-nodisc="${o.id}">Annuler −${o.disc.pct} %</button>`:""}</div><button data-enc="${o.id}" class="pri" style="margin-top:.5rem;width:100%">Encaisser</button></div>`}).join("")||"<p class=mut>Aucune commande reçue pour l’instant.</p>"}</div>`}
 // ---- Stocks
 function vStock(){return `<h2>Stocks et consommables</h2><div class="tbl card"><table><tr><th>Article</th><th>Quantité</th><th>Seuil</th><th></th></tr>${S.stock.map(i=>`<tr><td>${i.n} ${i.q<=i.min?'<span class="tag bad">Niveau bas</span>':""}</td><td>${i.q}</td><td>${i.min}</td><td><button data-sq="${i.id}|-1">−</button> <button data-sq="${i.id}|1">+</button></td></tr>`).join("")}</table></div>`}
 // ---- Business
