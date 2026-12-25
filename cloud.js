@@ -82,4 +82,4 @@ window.cloudToken=async()=>{const s=(await sb.auth.getSession()).data.session;re
 window.cloudEmail=()=>{try{const s=JSON.parse(localStorage.getItem("sb-"+new URL(SUPABASE_URL).hostname.split(".")[0]+"-auth-token")||"null");return(s&&s.user&&!s.user.is_anonymous&&s.user.email)||""}catch(e){return""}};
 window.watchTx=(id,cb)=>{const ch=sb.channel("cp-tx-"+id).on("postgres_changes",{event:"*",schema:"public",table:T,filter:"id=eq."+id},p=>{if(p.new&&p.new.collection==="transactions")cb(p.new.data)}).subscribe();return()=>sb.removeChannel(ch)};
 // Alertes téléphone : autorisation seulement pour l'instant (les notifications push arriveront avec le serveur de notifications)
-window.enablePush=async()=>Notification.requestPermission();
+window.enablePush=async()=>Notification.requestPermission()
