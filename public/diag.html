@@ -1,0 +1,26 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Diagnostic Cyber Prince</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;margin:0;padding:16px;background:#101522;color:#eef}h1{font-size:1.2rem}li{margin:.5rem 0;list-style:none}.ok{color:#5ee08a}.ko{color:#ff7a7a}.i{color:#9ab}button{font-size:1rem;padding:.7rem 1rem;margin:.4rem 0;border-radius:10px;border:0;background:#e9b93b;width:100%}small{display:block;word-break:break-word}</style></head><body>
+<h1>Diagnostic Cyber Prince</h1><ul id="o"></ul>
+<button id="rst">Réinitialiser le site sur cet appareil</button>
+<script type="module">
+const o=document.getElementById("o");
+const add=(ok,t,d)=>{const l=document.createElement("li");l.innerHTML=`<span class="${ok===null?"i":ok?"ok":"ko"}">${ok===null?"•":ok?"✔":"✘"} ${t}</span>${d?`<small class="i">${String(d).replace(/</g,"&lt;")}</small>`:""}`;o.appendChild(l)};
+const base=location.pathname.replace(/[^/]*$/,"");
+add(null,"Adresse testée",location.origin+base);
+try{const r=await fetch("index.html",{cache:"no-store"});const t=await r.text();
+ add(t.includes('src="cloud.js"'),"index.html charge cloud.js",t.length+" octets");
+ add(!/firebase/i.test(t.replace(/Firebase[^<]{0,0}/g,"")),"index.html sans mention de Firebase");
+ add(t.includes("Supabase"),"index.html mentionne Supabase")}catch(e){add(false,"Lecture de index.html",e.message)}
+try{const r=await fetch("cloud.js",{cache:"no-store"});const t=await r.text();add(t.includes("createClient"),"cloud.js est la version Supabase",t.length+" octets")}catch(e){add(false,"Lecture de cloud.js",e.message)}
+let cfg;try{cfg=await import("./supabase-config.js");add(true,"supabase-config.js chargé",cfg.SUPABASE_URL)}catch(e){add(false,"supabase-config.js",e.message)}
+let mod;try{mod=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm");add(true,"Bibliothèque Supabase chargée (jsdelivr)")}catch(e){add(false,"Bibliothèque Supabase (jsdelivr) bloquée ou inaccessible",e.message||e)}
+try{const r=await fetch(cfg.SUPABASE_URL+"/auth/v1/health",{headers:{apikey:cfg.SUPABASE_KEY}});add(r.ok,"Serveur Supabase joignable","HTTP "+r.status)}catch(e){add(false,"Serveur Supabase injoignable depuis cet appareil",e.message)}
+if(mod&&cfg){try{const sb=mod.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_KEY,{auth:{persistSession:false}});
+ const r=await sb.auth.signInAnonymously();
+ if(r.error)add(false,"Connexion anonyme refusée",r.error.message+" — activez « Allow anonymous sign-ins » dans Supabase");
+ else{add(true,"Connexion anonyme réussie");
+  const q=await sb.from("cloud_docs").select("id").limit(1);add(!q.error,"Lecture de la base",q.error?q.error.message:"ok");
+  await sb.auth.signOut()}}catch(e){add(false,"Test Supabase",e.message)}}
+try{const rs=await navigator.serviceWorker.getRegistrations();add(null,"Service workers enregistrés",rs.length)}catch(e){}
+document.getElementById("rst").onclick=async()=>{try{for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister();for(const k of await caches.keys())await caches.delete(k)}catch(e){}alert("Réinitialisé. Ouvrez maintenant le site.");location.href=base};
+</script></body></html>
